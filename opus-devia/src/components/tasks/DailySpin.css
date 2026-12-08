@@ -1,0 +1,182 @@
+.daily-spin-card {
+  width: min(100% - 24px, 760px);
+  margin: 20px auto 0;
+  padding: clamp(20px, 4vw, 30px);
+  color: #f7f8fb;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 26px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(86, 108, 255, 0.12), transparent 34%),
+    linear-gradient(145deg, rgba(22, 25, 35, 0.96), rgba(13, 15, 22, 0.97));
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.34), inset 0 1px rgba(255, 255, 255, 0.035);
+  font-family: inherit;
+}
+
+.daily-spin-header,
+.daily-spin-progress-caption,
+.daily-spin-challenge-topline,
+.daily-spin-ticket-heading,
+.daily-spin-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.daily-spin-header { gap: 18px; }
+.daily-spin-header h2 { margin: 5px 0 4px; font-size: clamp(24px, 5vw, 31px); letter-spacing: -0.035em; }
+.daily-spin-header p { color: #a7adbb; font-size: 13px; margin: 0; }
+.daily-spin-kicker,
+.daily-spin-section-label { color: #9da8c2; font-size: 10px; font-weight: 800; letter-spacing: 0.16em; }
+.daily-spin-count { min-width: 82px; text-align: right; }
+.daily-spin-count strong { display: block; font-size: 23px; letter-spacing: -0.04em; }
+.daily-spin-count strong span { color: #858da0; font-size: 14px; font-weight: 600; }
+.daily-spin-count small { color: #768095; font-size: 9px; font-weight: 800; letter-spacing: 0.17em; }
+
+.daily-spin-progress { margin: 22px 0 19px; }
+.daily-spin-progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.075); }
+.daily-spin-progress-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5fe0a2, #5e9dff 55%, #ffc95e); box-shadow: 0 0 17px rgba(89, 180, 255, 0.38); transition: width 550ms cubic-bezier(.2,.8,.2,1); }
+.daily-spin-progress-caption { margin-top: 8px; color: #7e879b; font-size: 10px; font-weight: 650; }
+.daily-spin-active-rewards { display: flex; flex-wrap: wrap; gap: 7px; margin: -7px 0 16px; }
+.daily-spin-active-rewards span { display: grid; gap: 3px; padding: 8px 10px; border: 1px solid rgba(101, 218, 164, .16); border-radius: 11px; color: #829b91; background: rgba(68, 179, 125, .055); font-size: 9px; }
+.daily-spin-active-rewards strong { color: #91e8b7; font-size: 10px; }
+
+.daily-spin-path {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(48px, 1fr));
+  gap: clamp(7px, 2vw, 12px);
+  position: relative;
+  padding: 6px 2px 2px;
+}
+.daily-spin-space {
+  min-width: 0;
+  min-height: 48px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 14px;
+  color: #667084;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+.daily-spin-space::before { content: ""; position: absolute; inset: -5px; z-index: 0; pointer-events: none; }
+.daily-spin-space-number { position: relative; z-index: 1; font-size: clamp(11px, 2.4vw, 13px); font-weight: 750; }
+.daily-spin-space.is-reached { color: #e8f4ff; border-color: rgba(120, 166, 255, 0.29); background: linear-gradient(145deg, rgba(76, 122, 214, 0.27), rgba(43, 61, 110, 0.22)); }
+.daily-spin-space.is-next { color: #fff; border-color: rgba(133, 171, 255, 0.72); background: rgba(85, 125, 225, 0.19); box-shadow: 0 0 0 3px rgba(94, 139, 255, 0.09), 0 0 22px rgba(86, 124, 255, 0.17); transform: translateY(-2px); }
+.daily-spin-space.is-milestone { border-width: 1px; }
+.daily-spin-space.is-milestone .daily-spin-space-number { font-weight: 850; }
+.daily-spin-space.is-green.is-milestone { border-color: rgba(86, 225, 155, 0.35); }
+.daily-spin-space.is-blue.is-milestone { border-color: rgba(94, 165, 255, 0.4); }
+.daily-spin-space.is-gold.is-milestone { border-color: rgba(255, 205, 91, 0.47); }
+.daily-spin-space-icon { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 2px; transform: rotate(45deg); background: #d3dae7; }
+.daily-spin-space-icon.is-green { background: #61e3a1; box-shadow: 0 0 9px rgba(81, 219, 148, 0.6); }
+.daily-spin-space-icon.is-blue { background: #69b4ff; box-shadow: 0 0 9px rgba(87, 169, 255, 0.6); }
+.daily-spin-space-icon.is-gold { background: #ffd05f; box-shadow: 0 0 9px rgba(255, 198, 71, 0.7); }
+.daily-spin-loading { grid-column: 1 / -1; grid-row: 1 / -1; min-height: 278px; border-radius: 18px; background: linear-gradient(100deg, rgba(255,255,255,.025) 25%, rgba(255,255,255,.06) 38%, rgba(255,255,255,.025) 62%); background-size: 300% 100%; animation: dailySpinShimmer 1.4s infinite; }
+
+.daily-spin-milestone-legend { display: flex; flex-wrap: wrap; gap: 9px 18px; padding: 13px 2px 3px; color: #8e97a9; font-size: 10px; }
+.daily-spin-milestone-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.daily-spin-milestone-legend i { width: 7px; height: 7px; border-radius: 50%; background: #5de09a; box-shadow: 0 0 8px currentColor; }
+.daily-spin-milestone-legend i.is-blue { background: #64aeff; }
+.daily-spin-milestone-legend i.is-gold { background: #ffd05f; }
+
+.daily-spin-challenge { margin-top: 17px; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.075); border-radius: 19px; background: rgba(255, 255, 255, 0.025); }
+.daily-spin-challenge h3 { margin: 13px 0 6px; color: #fff; font-size: 17px; letter-spacing: -0.015em; }
+.daily-spin-challenge p { color: #aab1bf; font-size: 12px; line-height: 1.65; margin: 0 0 16px; }
+.daily-spin-complete-tag { padding: 5px 9px; border: 1px solid rgba(87, 222, 151, 0.19); border-radius: 999px; color: #74e6aa; background: rgba(71, 203, 131, 0.08); font-size: 10px; font-weight: 750; }
+.daily-spin-primary { min-height: 43px; width: 100%; padding: 0 15px; border: 1px solid rgba(127, 160, 255, 0.34); border-radius: 13px; color: white; background: linear-gradient(105deg, #506fe1, #5265c8 58%, #725bce); box-shadow: 0 8px 18px rgba(62, 79, 181, 0.2); font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; transition: filter 160ms ease, transform 160ms ease; }
+.daily-spin-primary:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+.daily-spin-primary:disabled { opacity: .58; cursor: wait; }
+.daily-spin-success-note,.daily-spin-finish-note { color: #87dfad; font-size: 11px; line-height: 1.6; }
+.daily-spin-finish-note { color: #e6c46e; }
+.daily-spin-challenge-skeleton { height: 92px; margin-top: 15px; border-radius: 12px; background: rgba(255,255,255,.035); }
+
+.daily-spin-tickets { margin-top: 22px; }
+.daily-spin-ticket-heading h3 { margin: 5px 0 0; font-size: 18px; letter-spacing: -0.02em; }
+.daily-spin-ticket-count { color: #838ca0; font-size: 11px; }
+.daily-spin-ticket-list { display: grid; gap: 9px; margin-top: 13px; }
+.daily-spin-unclaimed { display: grid; gap: 9px; margin-top: 14px; padding-top: 13px; border-top: 1px solid rgba(255,255,255,.06); }
+.daily-spin-ticket { min-height: 64px; gap: 12px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.07); border-radius: 15px; background: rgba(255,255,255,.02); }
+.daily-spin-ticket-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border: 1px solid rgba(105, 229, 164, .22); border-radius: 11px; background: rgba(73, 201, 135, .09); }
+.daily-spin-ticket-icon span { width: 11px; height: 14px; border: 1.5px solid #65dfa1; border-radius: 3px; transform: rotate(45deg); }
+.daily-spin-ticket.is-blue .daily-spin-ticket-icon { border-color: rgba(89, 170, 255, .25); background: rgba(73, 150, 236, .1); }
+.daily-spin-ticket.is-blue .daily-spin-ticket-icon span { border-color: #69b4ff; }
+.daily-spin-ticket.is-gold .daily-spin-ticket-icon { border-color: rgba(255, 206, 93, .26); background: rgba(230, 177, 64, .1); }
+.daily-spin-ticket.is-gold .daily-spin-ticket-icon span { border-color: #ffd064; }
+.daily-spin-ticket-copy { display: grid; min-width: 0; flex: 1; gap: 4px; }
+.daily-spin-ticket-copy strong { color: #e8ebf3; font-size: 11px; }
+.daily-spin-ticket-copy span { overflow: hidden; color: #858da0; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.daily-spin-ticket.is-green.has-ticket { border-color: rgba(88, 216, 148, .22); }
+.daily-spin-ticket.is-blue.has-ticket { border-color: rgba(94, 165, 255, .24); }
+.daily-spin-ticket.is-gold.has-ticket { border-color: rgba(255, 201, 82, .25); }
+.daily-spin-redeem { min-width: 58px; min-height: 31px; border: 1px solid rgba(113, 152, 255, .32); border-radius: 10px; color: #dce5ff; background: rgba(82, 112, 213, .19); font: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
+.daily-spin-redeem:hover:not(:disabled) { background: rgba(98, 131, 240, .3); }
+.daily-spin-redeem:disabled { opacity: .5; cursor: wait; }
+.daily-spin-ticket-status { flex: 0 0 auto; color: #767f91; font-size: 9px; font-weight: 700; }
+.daily-spin-history { margin-top: 15px; border-top: 1px solid rgba(255,255,255,.07); padding-top: 14px; }
+.daily-spin-history summary { display: flex; justify-content: space-between; color: #b7bfce; font-size: 11px; font-weight: 750; cursor: pointer; list-style: none; }
+.daily-spin-history summary::-webkit-details-marker { display: none; }
+.daily-spin-history summary span { color: #778197; font-size: 9px; font-weight: 600; }
+.daily-spin-history-list { display: grid; gap: 8px; margin-top: 11px; }
+.daily-spin-history-row { display: grid; grid-template-columns: auto auto; gap: 4px 10px; padding: 10px 11px; border: 1px solid rgba(255,255,255,.055); border-radius: 12px; background: rgba(255,255,255,.018); }
+.daily-spin-history-row strong { color: #d8deea; font-size: 10px; }
+.daily-spin-history-row > span { justify-self: end; color: #788296; font-size: 9px; }
+.daily-spin-history-row small { grid-column: 1 / -1; color: #8c95a7; font-size: 9px; line-height: 1.5; }
+.daily-spin-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 0; color: #ff9a9a; font-size: 11px; }
+.daily-spin-error button { border: 1px solid rgba(255,154,154,.25); border-radius: 9px; padding: 6px 10px; color: #ffd1d1; background: rgba(255,100,100,.08); font: inherit; cursor: pointer; }
+
+.daily-spin-overlay { position: fixed; inset: 0; z-index: 1500; display: grid; place-items: center; padding: 20px; background: rgba(4, 6, 12, .78); backdrop-filter: blur(9px); }
+.daily-spin-reveal { position: relative; width: min(100%, 390px); overflow: hidden; padding: 38px 28px 26px; border: 1px solid rgba(255,255,255,.11); border-radius: 27px; background: radial-gradient(circle at 50% 20%, rgba(101, 125, 240, .22), transparent 50%), linear-gradient(145deg, #1d2030, #10121a); text-align: center; box-shadow: 0 25px 80px rgba(0,0,0,.55); }
+.daily-spin-reveal-icon { position: relative; z-index: 1; display: grid; width: 76px; height: 76px; margin: 8px auto 19px; place-items: center; border: 1px solid rgba(255, 211, 100, .45); border-radius: 23px; color: #ffe08b; background: linear-gradient(145deg, rgba(240, 189, 79, .2), rgba(113, 93, 186, .16)); font-size: 35px; box-shadow: 0 0 35px rgba(255, 204, 82, .14); }
+.daily-spin-reveal-ticket { position: relative; z-index: 1; display: flex; width: 210px; height: 126px; margin: 5px auto 23px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; overflow: hidden; border: 1px solid rgba(255,255,255,.34); border-radius: 19px; color: #fff; background: linear-gradient(145deg, #25865e, #124936); box-shadow: 0 15px 38px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.32), 0 0 28px rgba(82, 222, 152, .19); transform-style: preserve-3d; }
+.daily-spin-reveal-ticket::before,.daily-spin-reveal-ticket::after { content: ""; position: absolute; top: 50%; width: 23px; height: 23px; border: 1px solid rgba(255,255,255,.26); border-radius: 50%; background: #171a24; transform: translateY(-50%); }
+.daily-spin-reveal-ticket::before { left: -13px; }
+.daily-spin-reveal-ticket::after { right: -13px; }
+.daily-spin-reveal-ticket > span,.daily-spin-reveal-ticket > small,.daily-spin-reveal-ticket > strong { position: relative; z-index: 1; }
+.daily-spin-reveal-ticket > span { font-size: 9px; font-weight: 850; letter-spacing: .2em; opacity: .8; }
+.daily-spin-reveal-ticket > strong { font-size: 36px; line-height: 1; text-shadow: 0 2px 14px rgba(255,255,255,.5); }
+.daily-spin-reveal-ticket > small { font-size: 9px; font-weight: 850; letter-spacing: .14em; }
+.daily-spin-reveal-ticket.is-blue { background: linear-gradient(145deg, #367ec3, #183d70); box-shadow: 0 15px 38px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.32), 0 0 28px rgba(87, 169, 255, .2); }
+.daily-spin-reveal-ticket.is-gold { color: #fff8df; background: linear-gradient(145deg, #bb8b2f, #634512); box-shadow: 0 15px 38px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.32), 0 0 28px rgba(255, 198, 71, .2); }
+.daily-spin-reveal-ticket.is-spinning { animation: dailySpinTicketFlip 480ms cubic-bezier(.45,.05,.55,.95) infinite; }
+.daily-spin-reveal h3 { position: relative; z-index: 1; margin: 10px 0 8px; color: white; font-size: 21px; line-height: 1.28; letter-spacing: -.025em; }
+.daily-spin-reveal p { position: relative; z-index: 1; margin: 0 0 22px; color: #a9b0c1; font-size: 12px; line-height: 1.55; }
+.daily-spin-reveal .daily-spin-modal-error { margin: 0 0 12px; color: #ffaaaa; }
+.daily-spin-reveal > .daily-spin-primary { position: relative; z-index: 1; }
+.daily-spin-orbit { position: absolute; width: 192px; height: 192px; top: -57px; left: calc(50% - 96px); border: 1px dashed rgba(159, 177, 255, .24); border-radius: 50%; animation: dailySpinOrbit 1.8s cubic-bezier(.2,.72,.24,1) both; }
+.daily-spin-orbit i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #7c9cff; box-shadow: 0 0 12px #7c9cff; }
+.daily-spin-orbit i:nth-child(1) { top: -4px; left: calc(50% - 4px); }
+.daily-spin-orbit i:nth-child(2) { right: -4px; top: calc(50% - 4px); background: #61dda0; box-shadow: 0 0 12px #61dda0; }
+.daily-spin-orbit i:nth-child(3) { bottom: -4px; left: calc(50% - 4px); background: #ffd064; box-shadow: 0 0 12px #ffd064; }
+.daily-spin-orbit i:nth-child(4) { left: -4px; top: calc(50% - 4px); background: #8ec7ff; box-shadow: 0 0 12px #8ec7ff; }
+.daily-spin-reveal.is-revealed .daily-spin-reveal-icon { animation: dailySpinPop 420ms cubic-bezier(.18,.9,.25,1.3) both; }
+
+@keyframes dailySpinOrbit { 0% { transform: rotate(0) scale(.8); opacity: .2; } 72% { transform: rotate(690deg) scale(1.05); opacity: 1; } 100% { transform: rotate(720deg) scale(1); opacity: .75; } }
+@keyframes dailySpinTicketFlip { 0% { transform: perspective(800px) rotateY(0deg) rotateZ(-2deg) scale(.98); } 50% { transform: perspective(800px) rotateY(180deg) rotateZ(2deg) scale(1.04); } 100% { transform: perspective(800px) rotateY(360deg) rotateZ(-2deg) scale(.98); } }
+@keyframes dailySpinPop { from { transform: scale(.5) rotate(-18deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes dailySpinShimmer { to { background-position: -150% 0; } }
+
+@media (max-width: 480px) {
+  .daily-spin-card { width: calc(100% - 18px); padding: 19px 15px 20px; border-radius: 22px; }
+  .daily-spin-header { align-items: flex-start; }
+  .daily-spin-count { min-width: 66px; padding-top: 5px; }
+  .daily-spin-path { grid-template-rows: repeat(5, minmax(42px, 1fr)); gap: 6px; }
+  .daily-spin-space { min-height: 42px; gap: 3px; border-radius: 11px; }
+  .daily-spin-space-icon { width: 6px; height: 6px; flex-basis: 6px; }
+  .daily-spin-challenge { padding: 16px; }
+  .daily-spin-milestone-legend { gap: 8px 13px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-spin-card *, .daily-spin-card *::before, .daily-spin-card *::after,
+  .daily-spin-overlay *, .daily-spin-overlay *::before, .daily-spin-overlay *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
