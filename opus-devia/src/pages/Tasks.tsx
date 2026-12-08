@@ -5,8 +5,7 @@ import { useAuth } from "../hooks/useAuth";
 import BottomNav from "../components/home/BottomNav";
 import Header from "../components/home/Header";
 import QuestPriorityTask from "../components/tasks/QuestPriorityTask";
-import QuestChallengeCard from "../components/tasks/QuestChallengeCard";
-import TreasureMap from "../components/tasks/TreasureMap";
+import DailySpin from "../components/tasks/DailySpin";
 import lv1_10 from "../assets/badges/lv_1_10.svg";
 import lv10_20 from "../assets/badges/lv_10_20.svg";
 import lv20_30 from "../assets/badges/lv_20_30.svg";
@@ -421,11 +420,8 @@ export default function Tasks() {
         onStart={handleStartTask}
       />
 
-      {/* Treasure Map — daily progression path */}
-      <TreasureMap />
-
-      {/* Challenge Card */}
-      <QuestChallengeCard />
+      {/* Daily Spin — 30-space daily progression path */}
+      <DailySpin />
 
       {/* Talk to Mentor Button */}
       <div

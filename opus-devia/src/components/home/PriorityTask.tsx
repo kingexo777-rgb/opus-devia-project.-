@@ -145,43 +145,6 @@ export default function PriorityTask({ task, loading }: PriorityTaskProps) {
         </div>
       </div>
 
-      {/* CHALLENGE CARD */}
-      <div className="priority-task" style={{ opacity: 0.75 }}>
-        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 6 }}>
-          <h3 style={{ fontSize: 15, fontWeight: 800, color: "#F5F5F5", lineHeight: 1.25, margin: 0, flex: 1 }}>
-            Coming Soon
-          </h3>
-          <button
-            type="button"
-            disabled
-            style={{ flexShrink: 0, background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 999, padding: "8px 18px", fontWeight: 700, fontSize: 12, cursor: "not-allowed", whiteSpace: "nowrap" }}
-          >
-            Locked
-          </button>
-        </div>
-
-        <p style={{ color: "rgba(255,255,255,0.3)", fontSize: 11, fontWeight: 600, margin: "0 0 12px" }}>
-          Challenge
-        </p>
-
-        <div style={{ height: 1, background: "rgba(255,255,255,0.06)", marginBottom: 12 }} />
-
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <span style={{ display: "flex", alignItems: "center", gap: 5, background: "rgba(255,255,255,0.04)", borderRadius: 999, padding: "5px 12px", fontSize: 12, color: "rgba(255,255,255,0.25)" }}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="2" strokeLinecap="round">
-              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-            </svg>
-            --
-          </span>
-          <span style={{ display: "flex", alignItems: "center", gap: 5, background: "rgba(255,255,255,0.04)", borderRadius: 999, padding: "5px 12px", fontSize: 12, color: "rgba(255,255,255,0.25)" }}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="2" strokeLinecap="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-            -- XP
-          </span>
-        </div>
-      </div>
-
       {/* TASK DETAILS MODAL */}
       {detailOpen && (
         <div className="task-modal-overlay" onClick={() => setDetailOpen(false)}>
